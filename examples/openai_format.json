@@ -1,0 +1,73 @@
+[
+  {
+    "role": "system",
+    "content": "You are a helpful assistant with access to tools."
+  },
+  {
+    "role": "user",
+    "content": "What's the weather in New York and San Francisco?"
+  },
+  {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+      {
+        "id": "call_abc123",
+        "type": "function",
+        "function": {
+          "name": "get_weather",
+          "arguments": "{\"city\": \"New York\", \"units\": \"fahrenheit\"}"
+        }
+      },
+      {
+        "id": "call_def456",
+        "type": "function",
+        "function": {
+          "name": "get_weather",
+          "arguments": "{\"city\": \"San Francisco\", \"units\": \"fahrenheit\"}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_abc123",
+    "content": "New York: 72°F, partly cloudy, humidity 65%"
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_def456",
+    "content": "San Francisco: 58°F, foggy, humidity 80%"
+  },
+  {
+    "role": "assistant",
+    "content": "Here's the current weather:\n\n**New York**: 72°F, partly cloudy with 65% humidity\n**San Francisco**: 58°F, foggy with 80% humidity\n\nNew York is significantly warmer today!"
+  },
+  {
+    "role": "user",
+    "content": "Can you save this to a file?"
+  },
+  {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+      {
+        "id": "call_ghi789",
+        "type": "function",
+        "function": {
+          "name": "write_file",
+          "arguments": "{\"path\": \"/tmp/weather.txt\", \"content\": \"Weather Report\\n\\nNew York: 72F, partly cloudy\\nSan Francisco: 58F, foggy\"}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_ghi789",
+    "content": "File written successfully to /tmp/weather.txt"
+  },
+  {
+    "role": "assistant",
+    "content": "Done! I've saved the weather report to /tmp/weather.txt"
+  }
+]
